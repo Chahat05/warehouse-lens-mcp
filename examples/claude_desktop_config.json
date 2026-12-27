@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "warehouse-lens-demo": {
+      "command": "uvx",
+      "args": ["warehouse-lens-mcp", "--demo"]
+    },
+    "warehouse-lens-lake": {
+      "command": "uvx",
+      "args": ["warehouse-lens-mcp", "--data-dir", "/absolute/path/to/lake", "--pii-mode", "hash", "--audit-log", "/absolute/path/to/warehouse-lens-audit.jsonl"]
+    },
+    "warehouse-lens-pg": {
+      "command": "uvx",
+      "args": ["--with", "psycopg[binary]", "warehouse-lens-mcp", "--schemas", "analytics"],
+      "env": { "WAREHOUSE_LENS_POSTGRES_DSN": "postgresql://readonly:password@localhost:5432/app" }
+    }
+  }
+}

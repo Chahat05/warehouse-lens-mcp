@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Chahat05/warehouse-lens-mcp",
+  "title": "Warehouse Lens",
+  "description": "Read-only SQL over DuckDB, Parquet/CSV and Postgres with write blocking, cost checks, PII masking.",
+  "repository": {
+    "url": "https://github.com/Chahat05/warehouse-lens-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "warehouse-lens-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [
+        { "type": "named", "name": "--duckdb", "description": "Path to a .duckdb file, opened read-only", "isRequired": false },
+        { "type": "named", "name": "--data-dir", "description": "Folder of Parquet/CSV/JSON files; each file or partitioned sub-folder becomes a view", "isRequired": false },
+        { "type": "named", "name": "--max-rows", "description": "Hard cap on rows returned per query", "default": "500", "format": "number", "isRequired": false },
+        { "type": "named", "name": "--pii-mode", "description": "How PII is masked in results", "default": "partial", "choices": ["partial", "hash", "redact", "off"], "isRequired": false }
+      ],
+      "environmentVariables": [
+        { "name": "WAREHOUSE_LENS_POSTGRES_DSN", "description": "PostgreSQL connection string (use a read-only role)", "isRequired": false, "isSecret": true },
+        { "name": "WAREHOUSE_LENS_TIMEOUT", "description": "Seconds per query (default 30)", "isRequired": false, "format": "number" },
+        { "name": "WAREHOUSE_LENS_MAX_SCAN_ROWS", "description": "Refuse queries the planner expects to scan more rows than this (default 100000000)", "isRequired": false, "format": "number" },
+        { "name": "WAREHOUSE_LENS_AUDIT_LOG", "description": "Path of a JSONL audit log (SQL and decisions, never row data)", "isRequired": false }
+      ]
+    }
+  ]
+}
